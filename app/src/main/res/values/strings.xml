@@ -296,4 +296,16 @@
     <string name="water_intro_reminders">Activer les rappels pour boire (entre %1$s et %2$s)</string>
     <string name="water_intro_start">C\'est parti</string>
     <string name="water_intro_later">Plus tard</string>
+
+    <!-- V2.30: library names (exercise sheet) -->
+    <string name="library_english_name">Nom anglais : %1$s</string>
+    <string name="library_original_name">Nom d\'origine : %1$s</string>
+    <string name="library_customize">Personnaliser le nom</string>
+    <string name="library_customize_title">Nom de l\'exercice</string>
+    <string name="library_customize_hint">Ce nom remplace celui de la bibliothèque dans la liste, la recherche et les exercices que tu ajoutes ensuite.</string>
+    <string name="library_customize_field">Nom</string>
+    <string name="library_customize_save">Enregistrer</string>
+    <string name="library_customize_cancel">Annuler</string>
+    <string name="library_customize_reset">Nom d\'origine</string>
+    <string name="library_use_name">Renommer mon exercice « %1$s »</string>
 </resources>

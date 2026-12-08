@@ -5,6 +5,8 @@ import android.net.Uri
 import androidx.room.withTransaction
 import dagger.hilt.android.qualifiers.ApplicationContext
 import fr.olivier.forme.core.db.FormeDatabase
+import fr.olivier.forme.feature.library.data.LibraryCustomNameEntity
+import fr.olivier.forme.feature.library.data.LibraryFrenchNames
 import fr.olivier.forme.core.settings.SettingsRepository
 import fr.olivier.forme.feature.hydration.data.HydrationDefaults
 import fr.olivier.forme.feature.hydration.data.HydrationSettingsRepository
@@ -69,6 +71,7 @@ class BackupRepository @Inject constructor(
                     days = hydration.getAllDays().map { it.toDto() },
                     settings = water,
                 ),
+                libraryNames = db.libraryCustomNameDao().getAll().map { LibraryNameDto(it.libraryId, it.name) },
             )
         }
     }
@@ -92,6 +95,7 @@ class BackupRepository @Inject constructor(
             db.profileDao().deleteAll()
             db.badgeDao().deleteAll()
             db.badgeDao().deleteAllChallenges()
+            db.libraryCustomNameDao().deleteAll()
 
             val sport = file.sport
             db.exerciseDao().insertAll(sport.exercises.map { it.toEntity() })
@@ -126,6 +130,9 @@ class BackupRepository @Inject constructor(
                 hydration.insertIntakes(it.intakes.map { i -> i.toEntity() })
                 hydration.insertDays(it.days.map { d -> d.toEntity() })
             }
+            db.libraryCustomNameDao().insertAll(file.libraryNames.map { LibraryCustomNameEntity(it.libraryId, it.name) })
+            // V2.30: a file from before the French library still has its English names.
+            if (file.schemaVersion < 17) LibraryFrenchNames.renameCatalogue(db, db.libraryDao().getAll())
         }
         file.appearance?.let { settings.setAppearance(it.toAppearance()) }
         file.hydration?.settings?.let {

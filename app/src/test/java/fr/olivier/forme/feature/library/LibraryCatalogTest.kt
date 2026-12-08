@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
 /** V2.10 library screen: filters and the exercise created by "Ajouter à mon catalogue". */
 @RunWith(AndroidJUnit4::class)
 class LibraryCatalogTest {
-    private val rows by lazy { context().assets.open("exercise_library/exercises.json").use(ExerciseLibraryLoader::parse) }
+    private val rows by lazy { ExerciseLibraryLoader.readAll(context()) }
     private val byId by lazy { rows.associateBy { it.id } }
 
     @Test
@@ -32,7 +32,7 @@ class LibraryCatalogTest {
         val curls = LibraryCatalog.filter(rows, LibraryFilter(query = "curl", muscle = "biceps", equipment = "dumbbell"))
         assertTrue(curls.any { it.id == "hammer-curls" })
         assertTrue(curls.all { "dumbbell" in it.equipmentList })
-        assertEquals(rows.size, LibraryCatalog.filter(rows, LibraryFilter()).size)
+        assertEquals(rows.count { !it.hidden }, LibraryCatalog.filter(rows, LibraryFilter()).size) // hidden synonyms left out
         assertFalse(LibraryFilter(query = "x").active)
     }
 
@@ -50,7 +50,7 @@ class LibraryCatalogTest {
     @Test
     fun addedExerciseIsLinkedAndGetsTargetsForItsType() {
         val legPress = LibraryCatalog.newExercise(byId.getValue("leg-press"))
-        assertEquals("Leg Press", legPress.name)
+        assertEquals("Leg press", legPress.name)
         assertEquals(MuscleGroup.JAMBES, legPress.muscleGroup)
         assertEquals(ExerciseType.WEIGHTED, legPress.type)
         assertEquals("leg-press", legPress.libraryId)

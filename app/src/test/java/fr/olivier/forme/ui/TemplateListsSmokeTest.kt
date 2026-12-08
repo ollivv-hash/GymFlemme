@@ -80,6 +80,10 @@ class TemplateListsSmokeTest {
             shot("r0b-new-session-sheet-scrolled")
             rule.onNodeWithText("Extra 8", substring = true).performClick()
             rule.waitUntilAtLeastOneExists(hasText("X8 · Extra 8"), 10_000)
+            // The session is started, then the app navigates (HomeViewModel.start): "X8 · Extra 8" can already show
+            // on the home screen. Wait for the session screen itself, or the navigation lands during the teardown
+            // ("State must be at least 'CREATED' to be moved to 'DESTROYED'", seen under load).
+            rule.waitUntilAtLeastOneExists(hasText("Terminer la séance"), 10_000)
         }
     }
 

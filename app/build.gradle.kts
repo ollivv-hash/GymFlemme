@@ -23,8 +23,8 @@ android {
         applicationId = "fr.olivier.forme"
         minSdk = 28
         targetSdk = 37
-        versionCode = 61
-        versionName = "2.29.0"
+        versionCode = 62
+        versionName = "2.30.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -107,6 +107,9 @@ android {
             it.systemProperty("gymflemme.skipOnboarding", "true")
             // V2.28: no request to GitHub from the tests (UpdatePolicyTest and UpdateSmokeTest cover the update).
             it.systemProperty("gymflemme.skipUpdateCheck", "true")
+            // Robolectric downloads its Android jars at the first run: from Google's mirror of Maven Central, as
+            // repo1.maven.org now refuses these downloads from CI runners (HTTP 429). Same files, same checksums.
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
         }
     }
 }

@@ -18,12 +18,14 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import fr.olivier.forme.MainActivity
 import fr.olivier.forme.core.db.context
 import fr.olivier.forme.core.launch.QuickAction
 import fr.olivier.forme.feature.library.ui.AI_NOTICE
+import fr.olivier.forme.feature.library.ui.CUSTOMIZE_TAG
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,7 +67,7 @@ class LibrarySmokeTest {
             rule.onAllNodes(hasContentDescription("Fiche de l'exercice"))[0].performClick()
             waitFor(AI_NOTICE)
             waitFor("Muscles")
-            rule.waitUntilAtLeastOneExists(hasContentDescription("Rowing Machine"), 15_000) // frames decoded
+            rule.waitUntilAtLeastOneExists(hasContentDescription("Rameur"), 15_000) // frames decoded
             shot("l1-sheet-session")
             rule.onNode(hasText("Mouvement")).performScrollTo()
             shot("l2-sheet-details")
@@ -84,14 +86,14 @@ class LibrarySmokeTest {
 
             rule.onAllNodes(hasText("Chest press") and hasClickAction())[0].performClick()
             rule.onNode(hasText("Illustration")).performScrollTo()
-            waitFor("Machine Chest Press")
+            waitFor("Chest press (machine)")
             rule.onNode(hasText("Changer") and hasClickAction()).performScrollTo().performClick()
             waitForLibraryList()
-            rule.onNode(hasScrollAction()).performScrollToNode(hasText("Pec Deck"))
+            rule.onNode(hasScrollAction()).performScrollToNode(hasText("Pec deck"))
             shot("l4-picker")
-            rule.onNode(hasText("Pec Deck") and hasClickAction()).performClick()
+            rule.onNode(hasText("Pec deck") and hasClickAction()).performClick()
 
-            waitFor("Pec Deck")
+            waitFor("Pec deck")
             rule.onNode(hasText("Voir la fiche") and hasClickAction()).performScrollTo()
             shot("l5-edit-illustration")
             rule.onAllNodes(hasText("Retirer") and hasClickAction())[0].performClick()
@@ -112,20 +114,37 @@ class LibrarySmokeTest {
             rule.onNode(hasText("Quadriceps") and hasClickAction()).performClick()
             rule.onNode(hasText("Lieu") and hasClickAction()).performClick()
             rule.onNode(hasText("Machines") and hasClickAction()).performClick()
-            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Leg Press")) // the list, not the filter row
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Leg press")) // the list, not the filter row
             waitFor("Déjà dans mon catalogue")
             shot("l6-library-filtered")
             rule.onNode(hasText("Effacer") and hasClickAction()).performClick()
 
-            rule.onNode(hasSetTextAction()).performTextInput("rope hammer")
-            waitFor("Rope Hammer Curl")
+            rule.onNode(hasSetTextAction()).performTextInput("rope hammer") // the English name still finds it
+            waitFor("Curl marteau à la corde")
             rule.onAllNodes(hasContentDescription("Ajouter à mon catalogue"))[0].performClick()
             waitFor("ajouté à ton catalogue")
             waitFor("Déjà dans mon catalogue")
             shot("l7-library-added")
             rule.onNode(hasText("Modifier") and hasClickAction()).performClick()
-            rule.waitUntilAtLeastOneExists(hasText("Rope Hammer Curl") and hasSetTextAction(), 15_000)
+            rule.waitUntilAtLeastOneExists(hasText("Curl marteau à la corde") and hasSetTextAction(), 15_000)
             waitFor("Voir la fiche") // linked to its illustration
+        }
+    }
+
+    /** V2.30: French name in the list, found by its English name, which the sheet shows under it. */
+    @Test
+    fun frenchNamesOnTheSheet() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            rule.waitForHome()
+            rule.openSettings()
+            rule.onNode(hasText("Bibliothèque d'exercices") and hasClickAction()).performClick()
+            waitForLibraryList()
+            rule.onNode(hasSetTextAction()).performTextInput("lat pulldown")
+            rule.waitUntilAtLeastOneExists(hasText("Tirage vertical") and hasClickAction(), 15_000)
+            rule.onAllNodes(hasText("Tirage vertical") and hasClickAction())[0].performClick()
+            waitFor("Nom anglais : Lat Pulldown")
+            rule.onNodeWithTag(CUSTOMIZE_TAG).assertExists() // the dialog itself: CustomNameDialogTest (Robolectric, default size)
+            shot("l9-sheet-french-name")
         }
     }
 

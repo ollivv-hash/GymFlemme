@@ -47,7 +47,8 @@ import java.time.LocalDate
  * v11 the dishes of one's own (V2.21; absent → none), v12 the first name of the profile (V2.22; absent → none), v13 the appearance (V2.24: theme, accent, dynamic colours;
  * absent → the phone's settings are kept), v14 the activity level and the protein target in grams of the profile (V2.25;
  * absent → as before: moderate, g/kg), v15 how often each dish was added (V2.26; absent → 0), v16 the hydration
- * (V2.29, [HydrationBackup]; absent → the drinks and containers offered from the start, no intake).
+ * (V2.29, [HydrationBackup]; absent → the drinks and containers offered from the start, no intake), v17 the user's own names of library entries
+ * (V2.30, `libraryNames`; absent → none, and the exercises still named after the English library take the French name).
  * Instants are epoch milliseconds, dates are ISO-8601 strings. The Ciqual and exercise library reference tables
  * (embedded in the APK) are not exported.
  */
@@ -67,7 +68,12 @@ data class BackupFile(
     val appearance: AppearanceDto? = null,
     /** V2.29 (backup v16): hydration; absent in older files. */
     val hydration: HydrationBackup? = null,
+    /** V2.30 (backup v17): the user's own names of library entries ("Personnaliser"); absent in older files. */
+    val libraryNames: List<LibraryNameDto> = emptyList(),
 )
+
+@Serializable
+data class LibraryNameDto(val libraryId: String, val name: String)
 
 /** Names of [fr.olivier.forme.core.settings.ThemeMode] and [fr.olivier.forme.core.settings.AccentColor]. */
 @Serializable

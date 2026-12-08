@@ -12,6 +12,8 @@ import fr.olivier.forme.feature.hydration.data.DrinkEntity
 import fr.olivier.forme.feature.hydration.data.HydrationDao
 import fr.olivier.forme.feature.hydration.data.WaterDayEntity
 import fr.olivier.forme.feature.hydration.data.WaterIntakeEntity
+import fr.olivier.forme.feature.library.data.LibraryCustomNameDao
+import fr.olivier.forme.feature.library.data.LibraryCustomNameEntity
 import fr.olivier.forme.feature.library.data.LibraryDao
 import fr.olivier.forme.feature.library.data.LibraryExerciseEntity
 import fr.olivier.forme.feature.nutrition.data.CiqualDao
@@ -60,6 +62,7 @@ import fr.olivier.forme.feature.sport.data.WorkoutTemplateEntity
         MealEntryEntity::class,
         SessionHeartEntity::class,
         LibraryExerciseEntity::class,
+        LibraryCustomNameEntity::class,
         BadgeEntity::class,
         ChallengeEntity::class,
         SupplementEntity::class,
@@ -88,11 +91,12 @@ abstract class FormeDatabase : RoomDatabase() {
     abstract fun dishDao(): DishDao
     abstract fun sessionHeartDao(): SessionHeartDao
     abstract fun libraryDao(): LibraryDao
+    abstract fun libraryCustomNameDao(): LibraryCustomNameDao
     abstract fun badgeDao(): BadgeDao
     abstract fun hydrationDao(): HydrationDao
 
     companion object {
-        const val VERSION = 15
+        const val VERSION = 16
         const val NAME = "forme.db"
     }
 }
