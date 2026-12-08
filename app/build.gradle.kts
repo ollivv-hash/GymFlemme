@@ -107,6 +107,9 @@ android {
             it.systemProperty("gymflemme.skipOnboarding", "true")
             // V2.28: no request to GitHub from the tests (UpdatePolicyTest and UpdateSmokeTest cover the update).
             it.systemProperty("gymflemme.skipUpdateCheck", "true")
+            // Robolectric downloads its Android jars at the first run: from Google's mirror of Maven Central, as
+            // repo1.maven.org now refuses these downloads from CI runners (HTTP 429). Same files, same checksums.
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
         }
     }
 }
