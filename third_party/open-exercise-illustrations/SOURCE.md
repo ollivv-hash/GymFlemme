@@ -13,6 +13,9 @@ Layout in this project:
   **re-encoded** as lossy WebP quality 80, same dimensions, by `tools/library/recompress.py` (23.2 MB → 11.1 MB, no
   visible difference at the sizes shown; CC0 allows it). Nothing else is changed: same files, names, frames, crops.
   The upstream `exercises.csv` and `preview.jpg` are not copied (same data / not used).
+- French names (app 2.30): `app/src/main/assets/exercise_library_fr.tsv`, our own file (id, French name, French
+  variant text), applied by `ExerciseLibraryLoader` on top of the unchanged `exercises.json`.
 
 To update: replace `assets/exercise_library/` with a newer release, run `tools/library/recompress.py` on its
-`images/` folder, update this file and `ExerciseLibraryLoader.DATASET_VERSION`; the app reloads the library without touching the user's exercises.
+`images/` folder, update this file and `ExerciseLibraryLoader.DATASET_VERSION`, and give the new ids a French name in
+`exercise_library_fr.tsv` (a test checks that every id has one); the app reloads the library without touching the user's exercises.

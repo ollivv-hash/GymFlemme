@@ -309,6 +309,27 @@ object Migrations {
         }
     }
 
+    /**
+     * V2.30: French names of the library. Its table is a copy of the APK assets, reloaded at startup when the
+     * dataset version changes: recreated empty with the English name and hidden columns, then filled again by
+     * ExerciseLibraryLoader (the exercises keep their libraryId). Plus the user's own names of library entries.
+     */
+    val MIGRATION_15_16 = object : Migration(15, 16) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("DROP TABLE IF EXISTS `library_exercise`")
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `library_exercise` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `englishName` TEXT NOT NULL, " +
+                    "`aliases` TEXT NOT NULL, `imageOf` TEXT, `difference` TEXT, `equipment` TEXT NOT NULL, " +
+                    "`equipmentLabel` TEXT NOT NULL, `machineType` TEXT, `primaryMuscles` TEXT NOT NULL, " +
+                    "`secondaryMuscles` TEXT NOT NULL, `alsoTargets` TEXT NOT NULL, `movementPattern` TEXT NOT NULL, " +
+                    "`category` TEXT NOT NULL, `level` TEXT NOT NULL, `impact` TEXT NOT NULL, `unilateral` INTEGER NOT NULL, " +
+                    "`isWarmUp` INTEGER NOT NULL, `suitableFor` TEXT NOT NULL, `view` TEXT NOT NULL, `frames` TEXT NOT NULL, " +
+                    "`imageId` TEXT NOT NULL, `width` INTEGER NOT NULL, `height` INTEGER NOT NULL, `hidden` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+            )
+            db.execSQL("CREATE TABLE IF NOT EXISTS `library_custom_name` (`libraryId` TEXT NOT NULL, `name` TEXT NOT NULL, PRIMARY KEY(`libraryId`))")
+        }
+    }
+
     internal fun SupplementEntity.toValues() = ContentValues().apply {
         put("name", name)
         put("code", code)
@@ -323,5 +344,6 @@ object Migrations {
     val ALL: Array<Migration> = arrayOf(
         MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9,
         MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15,
+        MIGRATION_15_16,
     )
 }

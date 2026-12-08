@@ -347,9 +347,31 @@ class MigrationTest {
     }
 
     @Test
-    fun migrate1To15() {
+    fun migrate15To16RecreatesTheLibraryAndKeepsTheExercisesLinks() {
+        helper.createDatabase(dbName, 15).apply {
+            execSQL("INSERT INTO exercise (id, name, muscleGroup, type, perSide, loadIncrementKg, defaultTargetSets, archived, libraryId) VALUES (99, 'Leg Press', 'JAMBES', 'WEIGHTED', 0, 2.5, 3, 0, 'leg-press')")
+            execSQL(
+                "INSERT INTO library_exercise (id, name, aliases, equipment, equipmentLabel, primaryMuscles, secondaryMuscles, alsoTargets, " +
+                    "movementPattern, category, level, impact, unilateral, isWarmUp, suitableFor, view, frames, imageId, width, height) VALUES " +
+                    "('leg-press', 'Leg Press', '', 'machine', 'Machine', 'quads', '', '', 'squat', 'compound', 'beginner', 'none', 0, 0, 'gym', 'side view', 'start,end', 'leg-press', 768, 1024)",
+            )
+            close()
+        }
+        helper.runMigrationsAndValidate(dbName, 16, true, Migrations.MIGRATION_15_16).apply {
+            // Refilled, in French, by the loader at the next start.
+            query("SELECT COUNT(*) FROM library_exercise").use { it.moveToFirst(); assertEquals(0, it.getInt(0)) }
+            query("SELECT name, libraryId FROM exercise WHERE id = 99").use {
+                it.moveToFirst(); assertEquals("Leg Press", it.getString(0)); assertEquals("leg-press", it.getString(1))
+            }
+            query("SELECT COUNT(*) FROM library_custom_name").use { it.moveToFirst(); assertEquals(0, it.getInt(0)) }
+            close()
+        }
+    }
+
+    @Test
+    fun migrate1To16() {
         helper.createDatabase(dbName, 1).close()
-        helper.runMigrationsAndValidate(dbName, 15, true, *Migrations.ALL).close()
+        helper.runMigrationsAndValidate(dbName, 16, true, *Migrations.ALL).close()
     }
 
     @Test

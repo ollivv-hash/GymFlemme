@@ -8,6 +8,8 @@ import fr.olivier.forme.feature.badges.data.ChallengeEntity
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import fr.olivier.forme.core.backup.BackupCodec
 import fr.olivier.forme.core.backup.BackupRepository
+import fr.olivier.forme.core.backup.LibraryNameDto
+import fr.olivier.forme.feature.library.data.LibraryCustomNameEntity
 import fr.olivier.forme.feature.bodyweight.data.BodyWeightRepository
 import fr.olivier.forme.feature.heart.data.HeartRepository
 import fr.olivier.forme.feature.hydration.data.DrinkEntity
@@ -101,6 +103,8 @@ class BackupRoundTripTest {
         val kombucha = hydration.saveDrink(DrinkEntity(name = "Kombucha", icon = "local_drink", hydrationCoefficient = 0.9, isCaloric = true, sortOrder = 0))
         hydration.add(kombucha, 330, IntakeSource.WATER_SCREEN)
         hydration.addDefault(IntakeSource.HOME_TILE)
+        // V2.30 (backup v17): a library entry renamed by the user.
+        source.libraryCustomNameDao().upsert(LibraryCustomNameEntity("leg-press", "Presse 45°"))
         val exported = BackupRepository(source, context(), clock, sourceSettings, sourceWater).snapshot()
         val text = BackupCodec.encode(exported)
 
@@ -131,6 +135,7 @@ class BackupRoundTripTest {
         assertEquals(GoalSettings(true, 2800, true, 750), targetWater.current().goal)
         assertEquals(120, targetWater.current().reminders.intervalMinutes)
         assertEquals(300, targetWater.current().reminders.action1Ml)
+        assertEquals(listOf(LibraryNameDto("leg-press", "Presse 45°")), exported.libraryNames)
         assertEquals(exported, reimported)
         assertEquals(text, BackupCodec.encode(reimported))
         source.close()
@@ -150,6 +155,27 @@ class BackupRoundTripTest {
         assertEquals(HydrationDefaults.drinks, target.hydrationDao().getDrinks())
         assertEquals(HydrationDefaults.containers, target.hydrationDao().getContainers())
         assertEquals(emptyList<Any>(), target.hydrationDao().getAllIntakes())
+        source.close()
+        target.close()
+    }
+
+    /** V2.30: an older file has English library names and no own names: the untouched ones become French. */
+    @Test
+    fun aBackupFromBeforeTheFrenchLibraryRenamesTheExercisesStillInEnglish() = runTest {
+        val clock = TestClock()
+        val source = testDatabase(clock)
+        val settings = SettingsRepository(PreferenceDataStoreFactory.create(scope = backgroundScope) { File(tmp.root, "fr.preferences_pb") })
+        val added = source.exerciseDao().insert(SeedData.chestPress.copy(id = 0, name = "Rope Hammer Curl", libraryId = "rope-hammer-curl"))
+        val renamed = source.exerciseDao().insert(SeedData.chestPress.copy(id = 0, name = "Mon curl", libraryId = "hammer-curls"))
+        val v16 = BackupRepository(source, context(), clock, settings, waterSettings("fr1")).snapshot().copy(schemaVersion = 16)
+        val target = testDatabase(clock)
+        target.libraryDao().insertAll(fr.olivier.forme.feature.library.data.ExerciseLibraryLoader.readAll(context()))
+        target.libraryCustomNameDao().upsert(LibraryCustomNameEntity("plank", "Gainage"))
+        BackupRepository(target, context(), clock, settings, waterSettings("fr2")).restore(BackupCodec.decode(BackupCodec.encode(v16)))
+        assertEquals("Curl marteau à la corde", target.exerciseDao().getById(added)!!.name)
+        assertEquals("Mon curl", target.exerciseDao().getById(renamed)!!.name) // renamed by the user: kept
+        assertEquals("Chest press", target.exerciseDao().getById(SeedData.chestPress.id)!!.name) // not the library's name
+        assertEquals(emptyList<LibraryCustomNameEntity>(), target.libraryCustomNameDao().getAll()) // replaced by the file's (none)
         source.close()
         target.close()
     }

@@ -19,7 +19,7 @@ réseau. Faite pour un usage personnel, partagée telle quelle avec quelques ami
 - Charges proposées d'après les séances précédentes, 1RM estimé, détection de plateau, conseil de semaine de décharge.
 - Historique, records, volume par groupe musculaire, courbe de poids.
 - Fréquence cardiaque en direct depuis une montre Bluetooth (profil standard) ou via Health Connect, zones et calories.
-- Bibliothèque d'exercices illustrés, photos de vos propres machines.
+- Bibliothèque de 415 exercices illustrés, en français (nom anglais rappelé, nom personnalisable), photos de vos propres machines.
 
 **Nutrition**
 - Journal des repas : scan de code-barres (Open Food Facts), table Ciqual embarquée, aliments et plats personnels.

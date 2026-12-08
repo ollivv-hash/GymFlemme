@@ -1,0 +1,463 @@
+# Noms français de la bibliothèque d'exercices (V2.30), relus et validés.
+# id (exercises.json) <TAB> nom français <TAB> texte de variante en français (vide si aucun).
+# Règle : termes anglais d'usage en salle gardés (Leg press, Hip thrust…), le reste en français.
+# Un id absent ou un nom vide : le nom anglais est gardé.
+ab-wheel-rollout	Roue abdominale	
+adductor-rock-backs	Bascules adducteurs (à quatre pattes)	
+air-bike	Air bike	
+alternating-dumbbell-curl	Curl alterné aux haltères	
+ankle-circles	Cercles de chevilles	
+ankle-rocks	Bascules de cheville	
+archer-push-up	Pompe archer	
+arm-circles	Moulinets de bras	
+arm-crossovers	Croisés de bras	
+arnold-press	Développé Arnold	
+assisted-dip-machine	Dips assistés (machine)	
+assisted-pull-up	Tractions assistées	
+back-extensions	Extensions lombaires	
+backpack-biceps-curl	Curl biceps avec sac à dos	
+backpack-row	Rowing avec sac à dos	
+baithak	Baithak (squat hindou)	
+band-ankle-dorsiflexion	Flexion de cheville à l'élastique	
+band-bicep-curl	Curl biceps à l'élastique	
+band-chest-press	Développé poitrine à l'élastique	
+band-deadlift	Soulevé de terre à l'élastique	
+band-dislocates	Dislocations d'épaules à l'élastique	
+band-external-rotation	Rotation externe à l'élastique	
+band-glute-kickback	Kickback fessier à l'élastique	
+band-good-morning	Good morning à l'élastique	Illustration : good morning. Debout sur l'élastique, passez-le sur le haut du dos.
+band-internal-rotation	Rotation interne à l'élastique	
+band-lat-pulldown	Tirage vertical à l'élastique	
+band-lateral-raise	Élévations latérales à l'élastique	
+band-lateral-walk	Marche latérale à l'élastique	
+band-leg-extension	Leg extension à l'élastique	
+band-lying-leg-curl	Leg curl allongé à l'élastique	
+band-overhead-press	Développé épaules à l'élastique	
+band-overhead-triceps-extension	Extension triceps au-dessus de la tête à l'élastique	Illustration : extension triceps au-dessus de la tête. Élastique coincé sous le pied arrière au lieu d'un haltère.
+band-pallof-press	Pallof press à l'élastique	
+band-pull-apart	Écartés de bras à l'élastique	
+band-pull-aparts	Écartés de bras à l'élastique	
+band-row	Rowing à l'élastique	
+band-squat	Squat à l'élastique	
+band-tricep-pushdown	Extension triceps à l'élastique (pushdown)	
+banded-glute-bridge	Pont fessier avec mini-bande	
+barbell-curl	Curl à la barre	
+barbell-floor-press	Développé au sol à la barre	
+barbell-glute-bridge	Pont fessier à la barre	
+barbell-lunge	Fente à la barre	
+barbell-pullover	Pull-over à la barre	
+barbell-reverse-lunge	Fente arrière à la barre	
+barbell-rollout	Rollout à la barre	Illustration : roue abdominale. Faites rouler une barre chargée de la même façon.
+barbell-split-squat	Split squat à la barre	
+barbell-step-up	Step-up à la barre	
+battle-rope-alternating-waves	Battle rope, ondulations alternées	Illustration : ondulations doubles. Un bras monte pendant que l'autre descend.
+battle-rope-double-waves	Battle rope, ondulations doubles	
+bear-crawl	Marche de l'ours	
+bear-plank	Gainage de l'ours	
+belt-squat	Belt squat	
+bench-dip	Dips sur banc	
+bench-press	Développé couché à la barre	
+bent-over-row	Rowing barre buste penché	
+biceps-curl	Curl biceps aux haltères	
+bicycle-crunch	Crunch vélo	
+bird-dog	Bird dog	
+bodyweight-good-mornings	Good morning au poids du corps	
+bodyweight-hip-thrust	Hip thrust au poids du corps	
+bodyweight-squat	Squat au poids du corps	
+bodyweight-squats	Squat au poids du corps	
+box-jump	Box jump	
+box-squat	Box squat	
+broad-jump	Saut en longueur sans élan	
+bulgarian-split-squat	Squat bulgare	
+burpees	Burpee	
+butt-kicks	Talons-fesses	
+butterfly-stretch	Étirement papillon	
+cable-crossover	Écarté à la poulie vis-à-vis	
+cable-crunch	Crunch à la poulie	
+cable-curl	Curl à la poulie	
+cable-external-rotation	Rotation externe à la poulie	
+cable-fly	Écarté à la poulie	
+cable-fly-high-to-low	Écarté poulie haut vers bas	
+cable-fly-low-to-high	Écarté poulie bas vers haut	
+cable-front-raise	Élévation frontale à la poulie	
+cable-internal-rotation	Rotation interne à la poulie	
+cable-kickback	Kickback fessier à la poulie	
+cable-lateral-raise	Élévation latérale à la poulie	
+cable-lying-leg-curl	Leg curl allongé à la poulie	Illustration : leg curl. Allongé sur le ventre, câble attaché à une cheville, ramenez le talon vers les fesses.
+cable-overhead-triceps-extension	Extension triceps au-dessus de la tête à la poulie	
+cable-pull-through	Pull-through à la poulie	
+cable-reverse-curl	Curl inversé à la poulie	Illustration : curl inversé. Barre droite à la poulie basse, paumes vers le bas.
+cable-shrug	Shrug à la poulie	
+cable-triceps-kickback	Kickback triceps à la poulie	
+cable-upright-row	Rowing menton à la poulie	
+cable-woodchopper	Woodchopper à la poulie (bûcheron)	
+cable-y-raise	Élévation en Y à la poulie	
+calf-raises	Extension des mollets	
+captains-chair-knee-raise	Relevé de genoux à la chaise romaine	
+cat-cow	Chat-vache	
+chest-press-machine	Chest press (machine)	
+chest-supported-dumbbell-row	Rowing haltères buste appuyé	
+chest-supported-t-bar-row	Rowing T-bar buste appuyé	
+childs-pose	Posture de l'enfant	
+chin-up	Tractions supination	
+clamshell	Clamshell (ouverture de hanche)	
+clamshells	Clamshell (ouverture de hanche)	
+clap-push-up	Pompe claquée	
+close-grip-bench-press	Développé couché prise serrée	
+close-grip-lat-pulldown	Tirage vertical prise serrée	
+cobra-stretch	Étirement du cobra	
+concentration-curl	Curl concentré	
+copenhagen-plank	Gainage Copenhague	
+cossack-squat	Squat cosaque	
+crab-walk	Marche du crabe	
+cross-body-hammer-curl	Curl marteau croisé	
+cross-body-shoulder-stretch	Étirement de l'épaule bras croisé	
+crunches	Crunch	
+curtsy-lunge	Fente croisée (révérence)	
+dand	Dand (pompe hindoue)	
+dead-bug	Dead bug	
+dead-hang	Suspension à la barre	
+deadlift	Soulevé de terre	
+decline-bench-press	Développé décliné à la barre	
+decline-crunch	Crunch sur banc décliné	
+decline-push-up	Pompe pieds surélevés	
+decline-sit-up	Sit-up sur banc décliné	
+deficit-push-up	Pompe en déficit	
+diamond-push-up	Pompe diamant	
+dips	Dips	
+donkey-kick	Donkey kick	
+donkey-kicks	Donkey kick	
+doorway-chest-stretch	Étirement des pectoraux contre un poteau	
+doorway-row	Rowing dans l'encadrement de porte	
+downward-dog	Chien tête en bas	
+dragon-flag	Dragon flag	
+dumbbell-bench-press	Développé couché aux haltères	
+dumbbell-calf-raise	Extension des mollets aux haltères	
+dumbbell-chest-press	Développé couché aux haltères	
+dumbbell-curl	Curl aux haltères	
+dumbbell-deadlift	Soulevé de terre aux haltères	
+dumbbell-decline-press	Développé décliné aux haltères	
+dumbbell-floor-press	Développé au sol aux haltères	
+dumbbell-fly	Écarté couché aux haltères	
+dumbbell-front-rack-carry	Porté haltères aux épaules	
+dumbbell-hip-thrust	Hip thrust à l'haltère	
+dumbbell-kickback	Kickback triceps	
+dumbbell-lunge	Fente aux haltères	
+dumbbell-preacher-curl	Curl au pupitre à l'haltère	
+dumbbell-pullover	Pull-over à l'haltère	
+dumbbell-push-press	Push press aux haltères	
+dumbbell-reverse-lunge	Fente arrière aux haltères	
+dumbbell-reverse-wrist-curl	Curl poignets inversé aux haltères	
+dumbbell-romanian-deadlift	Soulevé de terre roumain aux haltères	
+dumbbell-row	Rowing haltère	
+dumbbell-scaption	Élévation en scaption aux haltères	
+dumbbell-shoulder-press	Développé épaules aux haltères	
+dumbbell-shrug	Shrug aux haltères	
+dumbbell-side-bend	Flexion latérale à l'haltère	
+dumbbell-skull-crusher	Barre au front aux haltères	
+dumbbell-squat	Squat aux haltères	
+dumbbell-squeeze-press	Développé serré aux haltères (squeeze press)	
+dumbbell-step-up	Step-up aux haltères	
+dumbbell-thruster	Thruster aux haltères	
+dumbbell-upright-row	Rowing menton aux haltères	
+dumbbell-wrist-curl	Curl poignets aux haltères	
+elliptical	Vélo elliptique	
+exercise-bike	Vélo d'appartement	
+ez-bar-curl	Curl à la barre EZ	
+face-pulls	Face pull	
+farmers-walk	Marche du fermier	
+feet-elevated-inverted-row	Rowing inversé pieds surélevés	
+figure-four-stretch	Étirement en 4 (fessiers)	
+fire-hydrant	Fire hydrant	
+fire-hydrants	Fire hydrant	
+flat-bench-press	Développé couché	
+flutter-kicks	Battements de jambes	
+foam-rolling-quads	Rouleau de massage — quadriceps	
+foam-rolling-upper-back	Rouleau de massage — haut du dos	
+frog-pumps	Frog pumps (pont fessier grenouille)	
+front-raises	Élévations frontales	
+front-squat	Front squat	
+glute-bridge	Pont fessier	
+glute-bridge-march	Pont fessier avec marche	
+glute-bridges	Pont fessier	
+glute-ham-raise	Glute-ham raise	
+glute-squeeze	Contractions fessiers debout	
+goblet-squat	Goblet squat	
+good-morning	Good morning	
+hack-squat	Hack squat	
+hammer-curls	Curl marteau	
+hamstring-curl	Leg curl	
+hamstring-walkout	Pont fessier, talons qui avancent (walkout)	
+handstand-push-up	Pompe en équilibre (handstand push-up)	
+hang-clean	Épaulé suspendu (hang clean)	
+hanging-knee-raise	Relevé de genoux suspendu	
+hanging-leg-raise	Relevé de jambes suspendu	
+heel-taps	Touchers de talons	
+high-knees	Montées de genoux	
+hindu-push-up	Pompe hindoue	
+hindu-squat	Squat hindou	
+hip-abduction-machine	Abducteurs (machine)	
+hip-adduction-machine	Adducteurs (machine)	
+hip-thrust-machine	Hip thrust (machine)	
+hip-thrusts	Hip thrust	
+hollow-body-hold	Hollow body (maintien)	
+hollow-body-rock	Hollow body (bascule)	
+horizontal-cable-twist	Rotation du buste à la poulie	
+hyperextension	Hyperextension	
+inchworm	Inchworm (chenille)	
+incline-bench-press	Développé incliné à la barre	
+incline-dumbbell-curl	Curl incliné aux haltères	
+incline-dumbbell-fly	Écarté incliné aux haltères	
+incline-dumbbell-press	Développé incliné aux haltères	
+incline-push-up	Pompe mains surélevées	
+inverted-row	Rowing inversé	
+jackknife-sit-up	Sit-up en canif (jackknife)	Illustration : V-up. Tendez les mains vers les pieds pendant que les jambes montent.
+jump-lunge	Fente sautée	
+jump-rope	Corde à sauter	
+jump-squat	Squat sauté	
+jumping-jacks	Jumping jack	
+kettlebell-clean	Épaulé au kettlebell	
+kettlebell-deadlift	Soulevé de terre au kettlebell	
+kettlebell-front-rack-carry	Porté kettlebells aux épaules	Illustration : porté aux épaules. Tenez les kettlebells à hauteur d'épaules de la même façon.
+kettlebell-goblet-lunge	Fente goblet au kettlebell	
+kettlebell-goblet-squat	Goblet squat au kettlebell	
+kettlebell-press	Développé épaule au kettlebell	
+kettlebell-romanian-deadlift	Soulevé de terre roumain au kettlebell	
+kettlebell-row	Rowing au kettlebell	
+kettlebell-snatch	Arraché au kettlebell	
+kettlebell-sumo-deadlift	Soulevé de terre sumo au kettlebell	
+kettlebell-swing	Swing kettlebell	
+kettlebell-windmill	Moulin au kettlebell (windmill)	
+knee-plank	Gainage sur les genoux	
+knee-push-up	Pompe sur les genoux	
+knee-side-plank	Gainage latéral sur les genoux	
+kneeling-hip-flexor-stretch	Étirement des fléchisseurs de hanche à genou	
+knees-to-chest	Étirement genoux-poitrine	
+l-sit	L-sit	
+landmine-press	Développé landmine	
+landmine-romanian-deadlift	Soulevé de terre roumain landmine	
+landmine-rotation	Rotation landmine	
+landmine-squat	Squat landmine	
+lat-pulldown	Tirage vertical	
+lateral-lunge	Fente latérale	
+lateral-neck-raise	Élévation latérale de la tête (cou)	
+lateral-raises	Élévations latérales	
+lateral-step-up	Step-up latéral	
+leg-curl	Leg curl allongé (machine)	
+leg-extension	Leg extension	
+leg-press	Leg press	
+leg-press-calf-raise	Mollets à la leg press	
+leg-press-moving-plate	Leg press assise (plateau mobile)	
+leg-raises	Relevé de jambes	
+leg-swings	Balancés de jambes	
+lunge	Fente	
+lying-leg-curl	Leg curl allongé	
+lying-spinal-twist	Torsion de la colonne allongé	
+lying-triceps-extension	Extension triceps allongé	
+machine-abdominal-crunch	Crunch abdominal (machine)	
+machine-fly	Écarté (machine)	
+machine-glute-kickback	Kickback fessier (machine)	
+machine-high-row	Tirage haut (machine)	
+machine-lateral-raise	Élévations latérales (machine)	
+machine-preacher-curl	Curl au pupitre (machine)	
+machine-pullover	Pull-over (machine)	
+machine-row	Rowing assis (machine)	
+machine-triceps-extension	Extension triceps (machine)	
+marching-in-place	Marche sur place	
+meadows-row	Meadows row	
+medicine-ball-chest-pass	Passe de poitrine au médecine-ball	
+medicine-ball-slam	Slam au médecine-ball	
+military-press	Développé militaire	
+monster-walk	Monster walk	Illustration : marche latérale à l'élastique. Avancez en diagonale vers l'avant au lieu d'aller droit sur le côté.
+mountain-climbers	Mountain climber	
+muscle-up	Muscle-up	
+neck-extension	Extension du cou	
+neck-flexion	Flexion du cou	
+neck-side-stretch	Étirement latéral du cou	
+negative-pull-up	Tractions négatives	
+neutral-grip-pull-up	Tractions prise neutre	
+neutral-grip-seated-row	Tirage horizontal prise neutre	Illustration : tirage horizontal. Poignée paumes face à face.
+ninety-ninety-hip-stretch	Étirement de hanche 90/90	
+nordic-hamstring-curl	Nordic curl (ischio-jambiers)	
+oblique-crunch	Crunch oblique	
+overhead-carry	Porté au-dessus de la tête	
+overhead-lat-side-bend	Étirement du grand dorsal bras tendu	
+overhead-press	Développé militaire	
+overhead-squat	Squat bras tendus (overhead squat)	
+overhead-triceps-extension	Extension triceps au-dessus de la tête	
+overhead-triceps-stretch	Étirement des triceps au-dessus de la tête	
+pallof-press	Pallof press	
+pec-deck	Pec deck	
+pendlay-row	Rowing Pendlay	
+pendulum-squat	Pendulum squat	
+pigeon-stretch	Étirement du pigeon	
+pike-push-up	Pompe en pike	
+pistol-squat	Pistol squat	
+plank	Planche	
+plank-jack	Planche jack	
+plank-shoulder-tap	Planche, touchers d'épaules	
+plank-up-down	Planche haute-basse	
+plate-front-raise	Élévation frontale au disque	
+plate-loaded-incline-chest-press	Développé incliné à disques (machine)	
+plate-pinch-hold	Pince de disques (maintien)	
+power-clean	Power clean (épaulé en puissance)	
+preacher-curl	Curl au pupitre	
+prone-t-raise	Élévation en T allongé	
+prone-w-raise	Élévation en W allongé	
+prone-y-raise	Élévation en Y allongé	
+pull-up	Tractions	
+push-jerk	Push jerk (jeté poussé)	
+push-press	Push press	
+push-up	Pompes	
+rack-pull	Rack pull	
+rear-delt-fly	Oiseau (deltoïdes postérieurs)	
+renegade-row	Renegade row	
+reverse-crunch	Crunch inversé	
+reverse-curl	Curl inversé (pronation)	
+reverse-fly	Oiseau	
+reverse-grip-barbell-row	Rowing barre prise supination	
+reverse-grip-lat-pulldown	Tirage vertical prise supination	
+reverse-hyperextension	Hyperextension inversée (sur banc)	
+reverse-lunge	Fente arrière	
+reverse-nordic	Nordic inversé	
+reverse-pec-deck	Pec deck inversé	
+reverse-plank	Planche inversée	
+reverse-snow-angels	Anges des neiges inversés	
+reverse-wrist-curl	Curl poignets inversé	
+romanian-deadlift	Soulevé de terre roumain	
+rope-hammer-curl	Curl marteau à la corde	
+rope-pushdown	Extension triceps à la corde (pushdown)	Illustration : pushdown. Avec la corde, en écartant les extrémités en bas du mouvement.
+rowing-machine	Rameur	
+russian-twists	Russian twist	
+scap-pulls	Rétractions scapulaires suspendu	
+scap-push-ups	Pompes scapulaires	
+scissor-kicks	Ciseaux	Illustration : battements de jambes. Croisez les jambes de gauche à droite au lieu de haut en bas.
+seal-row	Seal row (rowing allongé sur banc)	
+seated-cable-row	Tirage horizontal à la poulie	
+seated-calf-raise	Mollets assis	
+seated-calf-raise-machine	Mollets assis (machine)	
+seated-dip-machine	Dips assis (machine)	
+seated-dumbbell-curl	Curl assis aux haltères	
+seated-hamstring-stretch	Étirement des ischio-jambiers assis	
+seated-knee-extension	Extension de genou assis	
+seated-knee-tuck	Relevé de genoux assis	
+seated-leg-curl	Leg curl assis	
+seated-leg-press	Leg press assise (siège coulissant)	
+seated-row	Tirage horizontal assis	
+seated-spinal-twist	Torsion de la colonne assis	
+shadow-boxing	Shadow boxing	
+shoulder-blade-squeezes	Serrage des omoplates	
+shoulder-press-machine	Shoulder press (machine)	
+shrugs	Shrug à la barre	
+side-lateral-raise	Élévations latérales	
+side-lunge-adductor-stretch	Étirement des adducteurs en fente latérale	
+side-lying-leg-raise	Élévation de jambe allongé sur le côté	
+side-plank	Planche latérale	
+side-plank-hip-dip	Planche latérale avec descente de hanche	
+side-plank-leg-raise	Planche latérale avec élévation de jambe	
+single-arm-cable-curl	Curl à la poulie un bras	
+single-arm-cable-lat-pulldown	Tirage vertical à la poulie un bras	Illustration : tirage vertical. À genou devant une poulie, tirez une poignée vers le bas, un bras à la fois.
+single-arm-cable-row	Rowing à la poulie un bras	
+single-arm-overhead-press	Développé épaule un bras	
+single-leg-calf-raise	Extension du mollet sur une jambe	
+single-leg-glute-bridge	Pont fessier sur une jambe	
+single-leg-leg-press	Leg press une jambe	
+single-leg-romanian-deadlift	Soulevé de terre roumain sur une jambe	
+sissy-squat	Sissy squat	
+sit-up	Sit-up	
+skater-jump	Saut du patineur	
+ski-machine	Ski-erg	
+skipping	Corde à sauter	
+skull-crushers	Barre au front	
+sliding-hamstring-curl	Leg curl glissé au sol	
+small-arm-circles	Petits moulinets de bras	
+smith-machine-bench-press	Développé couché à la Smith machine	
+smith-machine-bent-over-row	Rowing buste penché à la Smith machine	
+smith-machine-calf-raise	Extension des mollets à la Smith machine	
+smith-machine-hip-thrust	Hip thrust à la Smith machine	
+smith-machine-incline-press	Développé incliné à la Smith machine	
+smith-machine-lunge	Fente à la Smith machine	
+smith-machine-overhead-press	Développé militaire à la Smith machine	
+smith-machine-romanian-deadlift	Soulevé de terre roumain à la Smith machine	
+smith-machine-shrug	Shrug à la Smith machine	
+smith-machine-squat	Squat à la Smith machine	
+snatch	Arraché	
+sphinx-push-up	Pompe sphinx	
+spider-curl	Spider curl	
+spot-jogging	Footing sur place	Illustration : montées de genoux. Petites foulées sur place, à allure tranquille, genoux plus bas.
+squat	Squat à la barre	
+squat-thrust	Squat thrust (pas en arrière)	
+squat-to-stand	Squat to stand (étirement)	
+stability-ball-crunch	Crunch sur swiss ball	
+stability-ball-hamstring-curl	Leg curl sur swiss ball	
+stability-ball-knee-tuck	Relevé de genoux sur swiss ball	
+stability-ball-pike	Pike sur swiss ball	
+stability-ball-rollout	Rollout sur swiss ball	
+stability-ball-wall-squat	Squat au mur avec swiss ball	
+stair-climber	Simulateur d'escaliers	
+standing-cable-chest-press	Développé poitrine debout à la poulie	
+standing-cable-hip-abduction	Abduction de hanche debout à la poulie	
+standing-calf-raise-machine	Mollets debout (machine)	
+standing-hamstring-curl	Flexion de jambe debout	
+standing-hamstring-stretch	Étirement des ischio-jambiers debout	
+standing-hip-abduction	Abduction de hanche debout	
+standing-knee-drive	Montée de genou debout	
+standing-leg-curl-machine	Leg curl debout (machine)	
+standing-march	Marche sur place debout	
+standing-quad-stretch	Étirement des quadriceps debout	
+standing-twister	Twister debout	
+stationary-bike	Vélo d'appartement	
+step-down	Step-down	
+step-jack	Step jack	
+step-ups	Step-up	
+stiff-leg-deadlift	Soulevé de terre jambes tendues	Illustration : soulevé de terre roumain. Genoux presque tendus, descendez la charge un peu plus bas.
+straight-arm-pulldown	Pull-over à la poulie bras tendus	
+suitcase-carry	Porté valise	
+sumo-deadlift	Soulevé de terre sumo	
+sumo-squat	Squat sumo	
+superman	Superman	
+superman-pulldown	Superman avec tirage	
+suspension-assisted-squat	Squat assisté aux sangles (TRX)	
+suspension-biceps-curl	Curl biceps aux sangles (TRX)	
+suspension-chest-press	Pompe aux sangles (TRX)	
+suspension-hamstring-curl	Leg curl aux sangles (TRX)	
+suspension-row	Rowing aux sangles (TRX)	
+suspension-triceps-extension	Extension triceps aux sangles (TRX)	
+t-bar-row	Rowing T-bar	
+table-inverted-row	Rowing inversé sous une table	
+thoracic-extensions	Extensions thoraciques	
+thoracic-rotations	Rotations thoraciques	
+thruster	Thruster	
+tibialis-raise-machine	Relevé des tibias (machine)	
+toe-touches	Touchers d'orteils	
+toes-to-bar	Toes to bar	
+towel-row	Rowing à la serviette	
+towel-wring	Essorage de serviette	
+trap-bar-deadlift	Soulevé de terre à la trap bar	
+treadmill-incline-walk	Marche inclinée sur tapis	
+treadmill-run	Course sur tapis	
+tricep-pushdowns	Extension triceps à la poulie haute (pushdown)	
+tuck-jump	Saut genoux-poitrine	
+turkish-get-up	Turkish get-up	
+upright-row	Rowing menton	
+v-bar-row	Tirage horizontal triangle (V-bar)	Illustration : tirage horizontal. Poignée triangle (V-bar), paumes face à face.
+v-squat	V-squat (machine)	
+v-up	V-up	
+walking-lunge	Fentes marchées	Illustration : fente. Avancez à chaque répétition et continuez à marcher au lieu de revenir.
+wall-calf-stretch	Étirement des mollets au mur	
+wall-handstand-hold	Équilibre sur les mains contre le mur	
+wall-push-up	Pompe au mur	
+wall-sit	Chaise (contre le mur)	
+wall-slides	Glissés au mur	
+wall-tibialis-raise	Relevé des tibias contre le mur	
+wide-grip-bench-press	Développé couché prise large	
+wide-grip-lat-pulldown	Tirage vertical prise large	Illustration : tirage vertical. Mains plus écartées que les épaules.
+wide-grip-pull-up	Tractions prise large	
+wide-push-up	Pompe mains écartées	
+windshield-wipers	Essuie-glaces	
+wrist-curl	Curl poignets	
+wrist-extensor-stretch	Étirement des extenseurs du poignet	
+wrist-flexor-stretch	Étirement des fléchisseurs du poignet	
+wrist-roller	Rouleau d'avant-bras	
+zercher-squat	Squat Zercher	
+zottman-curl	Curl Zottman	

@@ -48,7 +48,8 @@ object LibraryCatalog {
     fun equipmentLabel(key: String) = if (key == LibraryFilter.BODYWEIGHT) "Poids du corps" else LibraryLabels.equipment[key] ?: key
 
     /**
-     * The catalogue exercise created by "Ajouter à mon catalogue": English name, group and type deduced from the
+     * The catalogue exercise created by "Ajouter à mon catalogue": the name shown by the library (French since V2.30,
+     * or the user's own), group and type deduced from the
      * library (validated in step 1), linked to its illustration; targets as for a new exercise, to adjust later.
      */
     fun newExercise(entry: LibraryExerciseEntity): ExerciseEntity {

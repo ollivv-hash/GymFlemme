@@ -5,8 +5,8 @@ import fr.olivier.forme.feature.sport.domain.ExerciseType
 import fr.olivier.forme.feature.sport.domain.MuscleGroup
 
 /**
- * French labels of the library's list values (validated in V2.8 step 1). Exercise names stay in English, like the
- * user's catalogue. An unknown key (newer library) is shown as is.
+ * French labels of the library's list values (validated in V2.8 step 1). Exercise names are translated since V2.30
+ * (assets/exercise_library_fr.tsv, read by ExerciseLibraryLoader). An unknown key (newer library) is shown as is.
  */
 object LibraryLabels {
     val muscles = mapOf(
