@@ -550,6 +550,20 @@ Source des données de composition : *Anses. 2025. Table de composition nutritio
 - **Bilan de la semaine** : eau moyenne des jours notés et jours à l'objectif. Pas d'écran Statistiques à ce jour :
   `HydrationRepository.observeDaysWithGoal` lui fournira les données.
 
+### Pause active (V2.31)
+
+- **Réglages › Pause active** (`feature/movebreak/`) : rappel pour se lever et marcher quelques minutes. **Désactivé
+  par défaut** ; plage horaire (8 h – 18 h), fréquence (30, 45, **60**, 90 ou 120 min) et jours (**lundi au vendredi**,
+  au moins un jour) réglables. Activer demande l'autorisation des notifications (Android 13+). Réglages en DataStore
+  (`MoveBreakSettingsRepository`), sauvegardés (v18).
+- **Rappel** : chaîne de tâches WorkManager comme l'hydratation (`MoveBreakReminder`, aucune alarme exacte), canal
+  « Pause active » à part. Pas de rappel un jour non coché, hors plage, pendant une séance, ni moins de **10 min**
+  après un rappel d'hydratation (l'heure du dernier est notée par `HydrationReminder`) : il attend le créneau suivant
+  (`MoveBreakRules`, testé). Le suivant tombe une fréquence plus tard, sinon au début de la plage du prochain jour coché.
+- **Notification** : titre fixe « Pause active », texte tiré de `humor_move_break_reminder` (neutre en mode sérieux,
+  sans accord de genre) ; actions **C'est fait** (ferme) et **Dans 15 min** (le rappel suivant 15 min plus tard, puis
+  la chaîne reprend). Rien n'est compté (pas de table, pas de badge).
+
 ## Mise à jour depuis GitHub (V2.28)
 
 Deux variantes (`productFlavors`, dimension `distribution`), même identifiant `fr.olivier.forme` :
@@ -656,7 +670,7 @@ Modèles (Rameur : 5 min par défaut dans tous les modèles, modifiable) :
 
 - Export / import d'un fichier JSON complet via le **Storage Access Framework** (choix libre de l'emplacement).
 - Format versionné : `{ "schemaVersion": 16, "exportedAt": "…", "sport": { …, "heart" }, "bodyWeight": [ … ], "nutrition": { "profile", "foods", "meals", "supplements", "supplementIntakes", "dishes", "dishIngredients" }, "badges": [ … ], "challenges": [ … ], "appearance", "hydration": { "drinks", "containers", "intakes", "days", "settings" } }`.
-  La FC des séances (courbe + résumé) est incluse depuis la v4, l'objectif calories depuis la v5, le lien vers la bibliothèque d'exercices (`libraryId`) depuis la v6, les badges depuis la v7, leur palier depuis la v8, les défis mensuels depuis la v9, les compléments depuis la v10, les plats perso depuis la v11, le prénom depuis la v12, l'apparence (thème, accent, couleurs dynamiques) depuis la v13, le niveau d'activité et la cible de protéines en grammes depuis la v14, le nombre d'utilisations des plats depuis la v15, l'hydratation (boissons, contenants, prises, objectifs des jours, réglages sauf Health Connect et première utilisation) depuis la v16, les noms personnalisés de la bibliothèque depuis la v17. Les fichiers **v1** à **v16** restent importables (avant la v17, aucun nom personnalisé, et les exercices encore nommés comme la bibliothèque anglaise prennent le nom français ; v1 à v12 sans apparence : celle du téléphone est gardée ; avant la v16, sans hydratation : boissons et contenants proposés d'office, aucune prise, réglages gardés) (champs absents = valeurs par défaut ; badges absents = recalculés depuis l'historique, sans annonce ; badges v7 convertis en paliers comme la migration 7 → 8 ; créatine des fichiers v1 à v9 (profil + `creatine`) convertie en complément comme la migration 9 → 10). Les tables Ciqual et bibliothèque d'exercices ne sont pas exportées (elles sont dans l'APK) ; seuls les noms personnalisés le sont.
+  La FC des séances (courbe + résumé) est incluse depuis la v4, l'objectif calories depuis la v5, le lien vers la bibliothèque d'exercices (`libraryId`) depuis la v6, les badges depuis la v7, leur palier depuis la v8, les défis mensuels depuis la v9, les compléments depuis la v10, les plats perso depuis la v11, le prénom depuis la v12, l'apparence (thème, accent, couleurs dynamiques) depuis la v13, le niveau d'activité et la cible de protéines en grammes depuis la v14, le nombre d'utilisations des plats depuis la v15, l'hydratation (boissons, contenants, prises, objectifs des jours, réglages sauf Health Connect et première utilisation) depuis la v16, les noms personnalisés de la bibliothèque depuis la v17, les réglages Pause active depuis la v18. Les fichiers **v1** à **v17** restent importables (avant la v18, réglages Pause active gardés ; avant la v17, aucun nom personnalisé, et les exercices encore nommés comme la bibliothèque anglaise prennent le nom français ; v1 à v12 sans apparence : celle du téléphone est gardée ; avant la v16, sans hydratation : boissons et contenants proposés d'office, aucune prise, réglages gardés) (champs absents = valeurs par défaut ; badges absents = recalculés depuis l'historique, sans annonce ; badges v7 convertis en paliers comme la migration 7 → 8 ; créatine des fichiers v1 à v9 (profil + `creatine`) convertie en complément comme la migration 9 → 10). Les tables Ciqual et bibliothèque d'exercices ne sont pas exportées (elles sont dans l'APK) ; seuls les noms personnalisés le sont.
 - **L'import remplace toutes les données** (transaction unique, après confirmation). Une sauvegarde de sécurité est exportée automatiquement juste avant.
 - Les **photos** des machines (copiées dans le stockage interne de l'app) ne sont **pas** incluses dans le JSON.
 

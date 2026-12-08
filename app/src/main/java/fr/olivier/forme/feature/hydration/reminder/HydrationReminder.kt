@@ -121,6 +121,7 @@ class HydrationReminder @Inject constructor(
             .addAction(0, context.getString(R.string.water_notification_action, s.action2Ml), addIntent(context, s.action2Ml, 2))
             .build()
         RestTimer.notify(context, NOTIFICATION_ID, notification)
+        settings.markReminderShown(clock.millis()) // V2.31: read by the pause active reminder
     }
 
     /**

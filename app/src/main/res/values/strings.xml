@@ -308,4 +308,43 @@
     <string name="library_customize_cancel">Annuler</string>
     <string name="library_customize_reset">Nom d\'origine</string>
     <string name="library_use_name">Renommer mon exercice « %1$s »</string>
+
+    <!-- V2.31: Pause active (Réglages, notification). Neutral: settings and health mentions. -->
+    <string name="move_break_title">Pause active</string>
+    <string name="move_break_subtitle">Rappel pour se lever et marcher un peu pendant la journée</string>
+    <string name="move_break_intro">Un rappel pour te lever et marcher quelques minutes quand tu passes de longues heures devant un écran.</string>
+    <string name="move_break_switch">Activer les rappels</string>
+    <string name="move_break_hours">De %1$s à %2$s</string>
+    <string name="move_break_start">Début</string>
+    <string name="move_break_end">Fin</string>
+    <string name="move_break_interval">Fréquence</string>
+    <string name="move_break_interval_value">%1$d min</string>
+    <string name="move_break_days">Jours</string>
+    <string-array name="move_break_days_short">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string-array name="move_break_days_long">
+        <item>Lundi</item>
+        <item>Mardi</item>
+        <item>Mercredi</item>
+        <item>Jeudi</item>
+        <item>Vendredi</item>
+        <item>Samedi</item>
+        <item>Dimanche</item>
+    </string-array>
+    <string name="move_break_rules">Pas de rappel pendant une séance, ni juste après un rappel d\'hydratation (il attend le suivant).</string>
+    <string name="move_break_indicative">Rappel indicatif, sans valeur de conseil médical.</string>
+    <string name="move_break_permission_denied">Notifications refusées : les rappels ne pourront pas s\'afficher. Autorise-les dans les réglages Android.</string>
+    <string name="move_break_ok">OK</string>
+    <string name="move_break_cancel">Annuler</string>
+    <string name="move_break_channel">Pause active</string>
+    <string name="move_break_notification_title">Pause active</string>
+    <string name="move_break_done">C\'est fait</string>
+    <string name="move_break_snooze">Dans 15 min</string>
 </resources>

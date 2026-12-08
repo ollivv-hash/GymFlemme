@@ -1,5 +1,6 @@
 package fr.olivier.forme.feature.settings.ui
 
+import fr.olivier.forme.feature.movebreak.reminder.MoveBreakReminder
 import fr.olivier.forme.feature.badges.data.BadgeRepository
 import fr.olivier.forme.feature.badges.reminder.ChallengeReminder
 import android.net.Uri
@@ -78,6 +79,7 @@ class SettingsViewModel @Inject constructor(
     private val quips: QuipRepository,
     private val badges: BadgeRepository,
     private val challengeReminder: ChallengeReminder,
+    private val moveBreakReminder: MoveBreakReminder,
 ) : ViewModel() {
     val seriousMode = quips.seriousMode.stateIn(viewModelScope, SharingStarted.Eagerly, false)
     val challengeNotification = badges.challengeNotification.stateIn(viewModelScope, SharingStarted.Eagerly, true)
@@ -138,6 +140,7 @@ class SettingsViewModel @Inject constructor(
     fun import(uri: Uri) = viewModelScope.launch {
         runCatching { backup.importFrom(uri) }
             .onSuccess {
+                moveBreakReminder.reschedule() // V2.31: the imported Pause active settings
                 _messages.send(
                     "Import terminé : ${it.exercises} exercices, ${it.sessions} séances. " +
                         "Copie de sécurité : ${it.safetyBackup?.name}",

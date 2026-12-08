@@ -9,6 +9,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import fr.olivier.forme.core.backup.BackupCodec
 import fr.olivier.forme.core.backup.BackupRepository
 import fr.olivier.forme.core.backup.LibraryNameDto
+import fr.olivier.forme.feature.movebreak.data.MoveBreakSettings
+import fr.olivier.forme.feature.movebreak.data.MoveBreakSettingsRepository
 import fr.olivier.forme.feature.library.data.LibraryCustomNameEntity
 import fr.olivier.forme.feature.bodyweight.data.BodyWeightRepository
 import fr.olivier.forme.feature.heart.data.HeartRepository
@@ -56,6 +58,9 @@ class BackupRoundTripTest {
 
     private fun kotlinx.coroutines.test.TestScope.waterSettings(name: String) =
         HydrationSettingsRepository(PreferenceDataStoreFactory.create(scope = backgroundScope) { File(tmp.root, "$name.preferences_pb") })
+
+    private fun kotlinx.coroutines.test.TestScope.moveBreak(name: String) =
+        MoveBreakSettingsRepository(PreferenceDataStoreFactory.create(scope = backgroundScope) { File(tmp.root, "mb-$name.preferences_pb") })
 
     @Test
     fun exportThenImportIntoAnotherDatabaseIsLossless() = runTest {
@@ -105,13 +110,17 @@ class BackupRoundTripTest {
         hydration.addDefault(IntakeSource.HOME_TILE)
         // V2.30 (backup v17): a library entry renamed by the user.
         source.libraryCustomNameDao().upsert(LibraryCustomNameEntity("leg-press", "Presse 45°"))
-        val exported = BackupRepository(source, context(), clock, sourceSettings, sourceWater).snapshot()
+        // V2.31 (backup v18): Pause active, every 45 min, Monday to Thursday.
+        val sourceMoveBreak = moveBreak("ms")
+        sourceMoveBreak.set(MoveBreakSettings(enabled = true, startMinutes = 9 * 60, endMinutes = 17 * 60, intervalMinutes = 45, days = setOf(java.time.DayOfWeek.MONDAY, java.time.DayOfWeek.TUESDAY, java.time.DayOfWeek.WEDNESDAY, java.time.DayOfWeek.THURSDAY)))
+        val targetMoveBreak = moveBreak("mt")
+        val exported = BackupRepository(source, context(), clock, sourceSettings, sourceWater, sourceMoveBreak).snapshot()
         val text = BackupCodec.encode(exported)
 
         // Target starts with its own (different) seed content, which must be fully replaced.
         val target = testDatabase(TestClock(Instant.parse("2027-01-01T00:00:00Z")))
         val targetWater = waterSettings("wt")
-        val targetBackup = BackupRepository(target, context(), clock, targetSettings, targetWater)
+        val targetBackup = BackupRepository(target, context(), clock, targetSettings, targetWater, targetMoveBreak)
         targetBackup.restore(BackupCodec.decode(text))
         val reimported = targetBackup.snapshot()
 
@@ -136,6 +145,8 @@ class BackupRoundTripTest {
         assertEquals(120, targetWater.current().reminders.intervalMinutes)
         assertEquals(300, targetWater.current().reminders.action1Ml)
         assertEquals(listOf(LibraryNameDto("leg-press", "Presse 45°")), exported.libraryNames)
+        assertEquals(sourceMoveBreak.current(), targetMoveBreak.current())
+        assertEquals(listOf(1, 2, 3, 4), exported.moveBreak!!.days)
         assertEquals(exported, reimported)
         assertEquals(text, BackupCodec.encode(reimported))
         source.close()
@@ -147,11 +158,14 @@ class BackupRoundTripTest {
         val clock = TestClock()
         val source = testDatabase(clock)
         val settings = SettingsRepository(PreferenceDataStoreFactory.create(scope = backgroundScope) { File(tmp.root, "old.preferences_pb") })
-        val v15 = BackupRepository(source, context(), clock, settings, waterSettings("old1")).snapshot().copy(schemaVersion = 15, hydration = null)
+        val v15 = BackupRepository(source, context(), clock, settings, waterSettings("old1"), moveBreak("old1")).snapshot().copy(schemaVersion = 15, hydration = null, moveBreak = null)
         val target = testDatabase(clock)
         val targetWater = waterSettings("old2")
         HydrationRepository(target, target.hydrationDao(), targetWater, clock).addDefault(IntakeSource.HOME_TILE)
-        BackupRepository(target, context(), clock, settings, targetWater).restore(BackupCodec.decode(BackupCodec.encode(v15)))
+        val targetMoveBreak = moveBreak("old2")
+        targetMoveBreak.set(MoveBreakSettings(enabled = true))
+        BackupRepository(target, context(), clock, settings, targetWater, targetMoveBreak).restore(BackupCodec.decode(BackupCodec.encode(v15)))
+        assertEquals(MoveBreakSettings(enabled = true), targetMoveBreak.current()) // no Pause active in the file: kept
         assertEquals(HydrationDefaults.drinks, target.hydrationDao().getDrinks())
         assertEquals(HydrationDefaults.containers, target.hydrationDao().getContainers())
         assertEquals(emptyList<Any>(), target.hydrationDao().getAllIntakes())
@@ -167,11 +181,11 @@ class BackupRoundTripTest {
         val settings = SettingsRepository(PreferenceDataStoreFactory.create(scope = backgroundScope) { File(tmp.root, "fr.preferences_pb") })
         val added = source.exerciseDao().insert(SeedData.chestPress.copy(id = 0, name = "Rope Hammer Curl", libraryId = "rope-hammer-curl"))
         val renamed = source.exerciseDao().insert(SeedData.chestPress.copy(id = 0, name = "Mon curl", libraryId = "hammer-curls"))
-        val v16 = BackupRepository(source, context(), clock, settings, waterSettings("fr1")).snapshot().copy(schemaVersion = 16)
+        val v16 = BackupRepository(source, context(), clock, settings, waterSettings("fr1"), moveBreak("fr1")).snapshot().copy(schemaVersion = 16)
         val target = testDatabase(clock)
         target.libraryDao().insertAll(fr.olivier.forme.feature.library.data.ExerciseLibraryLoader.readAll(context()))
         target.libraryCustomNameDao().upsert(LibraryCustomNameEntity("plank", "Gainage"))
-        BackupRepository(target, context(), clock, settings, waterSettings("fr2")).restore(BackupCodec.decode(BackupCodec.encode(v16)))
+        BackupRepository(target, context(), clock, settings, waterSettings("fr2"), moveBreak("fr2")).restore(BackupCodec.decode(BackupCodec.encode(v16)))
         assertEquals("Curl marteau à la corde", target.exerciseDao().getById(added)!!.name)
         assertEquals("Mon curl", target.exerciseDao().getById(renamed)!!.name) // renamed by the user: kept
         assertEquals("Chest press", target.exerciseDao().getById(SeedData.chestPress.id)!!.name) // not the library's name
@@ -185,12 +199,12 @@ class BackupRoundTripTest {
         val clock = TestClock()
         val source = testDatabase(clock)
         val settings = SettingsRepository(PreferenceDataStoreFactory.create(scope = backgroundScope) { File(tmp.root, "s.preferences_pb") })
-        val v7 = BackupRepository(source, context(), clock, settings, waterSettings("w1")).snapshot().copy(
+        val v7 = BackupRepository(source, context(), clock, settings, waterSettings("w1"), moveBreak("w1")).snapshot().copy(
             schemaVersion = 7,
             badges = listOf(BadgeDto("PILLAR", "2026-05-01", true), BadgeDto("CREATINE_LOYAL", "2026-06-01", false), BadgeDto("NOT_DEAD", "2026-01-01", true)),
         )
         val target = testDatabase(clock)
-        BackupRepository(target, context(), clock, settings, waterSettings("w2")).restore(BackupCodec.decode(BackupCodec.encode(v7)))
+        BackupRepository(target, context(), clock, settings, waterSettings("w2"), moveBreak("w2")).restore(BackupCodec.decode(BackupCodec.encode(v7)))
         assertEquals(
             listOf(
                 BadgeEntity("CREATINE_LOYAL", 2, LocalDate.of(2026, 6, 1), false),
