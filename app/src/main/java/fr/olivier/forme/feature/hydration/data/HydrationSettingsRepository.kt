@@ -109,6 +109,13 @@ class HydrationSettingsRepository @Inject constructor(private val dataStore: Dat
         }
     }
 
+    /** V2.31: when the last hydration reminder was shown (epoch ms), so that "Pause active" does not follow it at once. */
+    suspend fun lastReminderShownAt(): Long? = dataStore.data.first()[REMINDER_SHOWN_AT]
+
+    suspend fun markReminderShown(epochMillis: Long) {
+        dataStore.edit { it[REMINDER_SHOWN_AT] = epochMillis }
+    }
+
     /** Day the "goal reached" message was shown (once a day). */
     suspend fun markGoalAnnounced(day: LocalDate): Boolean {
         var first = false
@@ -137,5 +144,6 @@ class HydrationSettingsRepository @Inject constructor(private val dataStore: Dat
         val HEALTH_CONNECT = booleanPreferencesKey("water_health_connect")
         val INTRO_SEEN = booleanPreferencesKey("water_intro_seen")
         val GOAL_ANNOUNCED_DAY = longPreferencesKey("water_goal_announced_day")
+        val REMINDER_SHOWN_AT = longPreferencesKey("water_reminder_shown_at")
     }
 }

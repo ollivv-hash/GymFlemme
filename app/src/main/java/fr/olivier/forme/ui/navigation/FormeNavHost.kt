@@ -1,5 +1,6 @@
 package fr.olivier.forme.ui.navigation
 
+import fr.olivier.forme.feature.movebreak.ui.MoveBreakSettingsScreen
 import fr.olivier.forme.core.update.LocalUpdateFeature
 import fr.olivier.forme.feature.hydration.ui.DrinkFoodScreen
 import fr.olivier.forme.feature.hydration.ui.HydrationSettingsScreen
@@ -170,6 +171,7 @@ fun FormeNavHost(
                 )
             }
             composable<WaterRoute> { WaterScreen(onBack = { nav.popBackStack() }, onNeedsFood = { nav.navigate(DrinkFoodRoute(it)) }) }
+            composable<MoveBreakSettingsRoute> { MoveBreakSettingsScreen(onBack = { nav.popBackStack() }) }
             composable<HydrationSettingsRoute> {
                 HydrationSettingsScreen(onBack = { nav.popBackStack() }, onChooseProduct = { nav.navigate(DrinkFoodRoute(it)) })
             }
@@ -241,6 +243,7 @@ fun FormeNavHost(
                     onFoods = { nav.navigate(FoodsRoute) },
                     onSupplements = { nav.navigate(SupplementsRoute) },
                     onHydration = { nav.navigate(HydrationSettingsRoute) },
+                    onMoveBreak = { nav.navigate(MoveBreakSettingsRoute) },
                     onWatch = { nav.navigate(WatchTestRoute) },
                     onAi = { nav.navigate(AiSettingsRoute) },
                 )

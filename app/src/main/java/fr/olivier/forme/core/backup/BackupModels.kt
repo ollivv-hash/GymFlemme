@@ -48,7 +48,8 @@ import java.time.LocalDate
  * absent → the phone's settings are kept), v14 the activity level and the protein target in grams of the profile (V2.25;
  * absent → as before: moderate, g/kg), v15 how often each dish was added (V2.26; absent → 0), v16 the hydration
  * (V2.29, [HydrationBackup]; absent → the drinks and containers offered from the start, no intake), v17 the user's own names of library entries
- * (V2.30, `libraryNames`; absent → none, and the exercises still named after the English library take the French name).
+ * (V2.30, `libraryNames`; absent → none, and the exercises still named after the English library take the French name),
+ * v18 the Pause active settings (V2.31, `moveBreak`; absent → the current ones are kept).
  * Instants are epoch milliseconds, dates are ISO-8601 strings. The Ciqual and exercise library reference tables
  * (embedded in the APK) are not exported.
  */
@@ -70,7 +71,29 @@ data class BackupFile(
     val hydration: HydrationBackup? = null,
     /** V2.30 (backup v17): the user's own names of library entries ("Personnaliser"); absent in older files. */
     val libraryNames: List<LibraryNameDto> = emptyList(),
+    /** V2.31 (backup v18): Réglages › Pause active; absent in older files (the current settings are kept). */
+    val moveBreak: MoveBreakDto? = null,
 )
+
+@Serializable
+data class MoveBreakDto(
+    val enabled: Boolean,
+    val startMinutes: Int,
+    val endMinutes: Int,
+    val intervalMinutes: Int,
+    /** ISO day numbers, 1 = Monday. */
+    val days: List<Int>,
+) {
+    fun toSettings() = fr.olivier.forme.feature.movebreak.data.MoveBreakSettings(
+        enabled, startMinutes, endMinutes, intervalMinutes,
+        fr.olivier.forme.feature.movebreak.data.MoveBreakSettings.parseDays(days.joinToString(",")),
+    )
+
+    companion object {
+        fun of(s: fr.olivier.forme.feature.movebreak.data.MoveBreakSettings) =
+            MoveBreakDto(s.enabled, s.startMinutes, s.endMinutes, s.intervalMinutes, s.days.map { it.value }.sorted())
+    }
+}
 
 @Serializable
 data class LibraryNameDto(val libraryId: String, val name: String)

@@ -46,6 +46,8 @@ enum class Quip(
     LEVEL_UP(R.array.humor_level_up, R.string.neutral_level_up),
     /** V2.29, hydration. %1$s = still to drink today. */
     WATER_REMINDER(R.array.humor_water_reminder, R.string.neutral_water_reminder),
+    /** V2.31, Pause active notification. */
+    MOVE_BREAK_REMINDER(R.array.humor_move_break_reminder, R.string.neutral_move_break_reminder),
     /** %1$s = counted today, %2$s = goal. */
     WATER_NOTED(R.array.humor_water_noted, R.string.neutral_water_noted),
     WATER_TILE_EMPTY(R.array.humor_water_tile_empty, R.string.neutral_water_tile_empty),

@@ -178,5 +178,10 @@
         <receiver
             android:name=".feature.hydration.reminder.HydrationReminderReceiver"
             android:exported="false" />
+
+        <!-- V2.31: "C'est fait" / "Dans 15 min" of the pause active reminder. -->
+        <receiver
+            android:name=".feature.movebreak.reminder.MoveBreakReceiver"
+            android:exported="false" />
     </application>
 </manifest>

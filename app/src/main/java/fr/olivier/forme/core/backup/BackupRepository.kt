@@ -10,6 +10,7 @@ import fr.olivier.forme.feature.library.data.LibraryFrenchNames
 import fr.olivier.forme.core.settings.SettingsRepository
 import fr.olivier.forme.feature.hydration.data.HydrationDefaults
 import fr.olivier.forme.feature.hydration.data.HydrationSettingsRepository
+import fr.olivier.forme.feature.movebreak.data.MoveBreakSettingsRepository
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -29,10 +30,12 @@ class BackupRepository @Inject constructor(
     private val clock: Clock,
     private val settings: SettingsRepository,
     private val hydrationSettings: HydrationSettingsRepository,
+    private val moveBreakSettings: MoveBreakSettingsRepository,
 ) {
     suspend fun snapshot(): BackupFile {
         val appearance = AppearanceDto.of(settings.appearance.first())
         val water = HydrationSettingsDto.of(hydrationSettings.current())
+        val moveBreak = MoveBreakDto.of(moveBreakSettings.current())
         val hydration = db.hydrationDao()
         val exercises = db.exerciseDao()
         val templates = db.templateDao()
@@ -72,6 +75,7 @@ class BackupRepository @Inject constructor(
                     settings = water,
                 ),
                 libraryNames = db.libraryCustomNameDao().getAll().map { LibraryNameDto(it.libraryId, it.name) },
+                moveBreak = moveBreak,
             )
         }
     }
@@ -139,6 +143,7 @@ class BackupRepository @Inject constructor(
             hydrationSettings.setGoal(it.goal())
             hydrationSettings.setReminders(it.reminders())
         }
+        file.moveBreak?.let { moveBreakSettings.set(it.toSettings()) }
     }
 
     suspend fun exportTo(uri: Uri) = withContext(Dispatchers.IO) {

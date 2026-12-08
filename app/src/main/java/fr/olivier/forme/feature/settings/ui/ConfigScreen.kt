@@ -27,6 +27,7 @@ fun ConfigScreen(
     onFoods: () -> Unit,
     onSupplements: () -> Unit,
     onHydration: () -> Unit = {},
+    onMoveBreak: () -> Unit = {},
     onWatch: () -> Unit,
     onAi: () -> Unit,
     onSources: () -> Unit,
@@ -43,6 +44,7 @@ fun ConfigScreen(
             Entry("Mes aliments", "Aliments perso, produits scannés, favoris", onFoods)
             Entry("Compléments", "Créatine, oméga-3, vitamines… : actifs, quantité, rappels", onSupplements)
             Entry(stringResource(R.string.hydration_settings_title), stringResource(R.string.hydration_settings_subtitle), onHydration)
+            Entry(stringResource(R.string.move_break_title), stringResource(R.string.move_break_subtitle), onMoveBreak)
             Entry("Montre cardio", "Choisir la montre, tester la FC en direct et Health Connect", onWatch)
             Entry("Analyse IA", "App IA par défaut (Claude, ChatGPT…), test du partage", onAi)
             Entry(stringResource(R.string.appearance_title), stringResource(R.string.appearance_subtitle), onAppearance)

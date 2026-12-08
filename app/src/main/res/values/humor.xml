@@ -329,4 +329,17 @@
     <!-- Settings -->
     <string name="serious_mode">Mode sérieux (pour les jours sans)</string>
     <string name="serious_mode_description">Remplace les petites touches d\'humour par des messages neutres.</string>
+
+    <!-- V2.31, Pause active: reminder notification (title "Pause active", fixed). Worded so that nothing agrees
+         with the gender (no _f version). Never about the body. -->
+    <string-array name="humor_move_break_reminder">
+        <item>Ta chaise a besoin d\'une pause, elle aussi. Deux minutes de marche ?</item>
+        <item>La flemme te cloue au siège ? Lève-toi, on lui montre qui commande.</item>
+        <item>Petite balade jusqu\'à la machine à café ? Les jambes te diront merci.</item>
+        <item>Ça fait un moment que la chaise te garde. Quelques pas ?</item>
+        <item>Pause dégourdissage : on se lève et on marche un peu.</item>
+        <item>Le bureau ne va pas s\'enfuir. Va marcher deux minutes.</item>
+        <item>Debout ! Quelques pas, et retour au clavier.</item>
+    </string-array>
+    <string name="neutral_move_break_reminder">Pense à te lever et à marcher quelques minutes.</string>
 </resources>
